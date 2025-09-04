@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Infographic Notes Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Byju's Inspired Light Theme */
+      body {
+        background-color: #f7f8fa; /* Light gray background */
+        font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      }
+
+       /* Custom scrollbar for the new light theme */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #e5e7eb; /* bg-gray-200 */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a8a29e; /* bg-stone-400 */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #78716c; /* bg-stone-500 */
+      }
+
+      /* Indeterminate Progress Bar Styles */
+      .progress-bar-container {
+        width: 80%;
+        height: 8px;
+        background-color: #e5e7eb; /* bg-gray-200 */
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 1rem;
+      }
+
+      .progress-bar-indeterminate {
+        height: 100%;
+        background-color: #8b5cf6; /* violet-500 */
+        animation: indeterminate-progress 2s infinite linear;
+        transform-origin: 0% 50%;
+      }
+
+      @keyframes indeterminate-progress {
+        0% {
+          transform: translateX(-100%) scaleX(0.5);
+        }
+        50% {
+          transform: translateX(0) scaleX(0.3);
+        }
+        100% {
+          transform: translateX(100%) scaleX(0.5);
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react": "https://esm.sh/react@^19.1.0",
+    "@google/genai": "https://esm.sh/@google/genai@^0.12.0"
+  }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<script src="https://unpkg.com/panzoom@9.4.3/dist/panzoom.min.js"></script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

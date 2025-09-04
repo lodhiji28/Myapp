@@ -1,0 +1,6 @@
+{
+  "name": "AI  Notes Generator",
+  "description": "An application that uses AI to transform user-provided text into beautifully styled HTML infographics, tailored for competitive exam preparation. The output is structured according to specific guidelines for clarity and effectiveness.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

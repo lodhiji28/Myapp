@@ -770,7 +770,7 @@ const App: React.FC = () => {
                 </label>
                 <div className="space-y-2">
                   {(['ai', 'professional', 'mindmap', 'flashcard', 'handwritten'] as DesignTemplate[]).map((template) => (
-                    <button key={template} onClick={() => setDesignTemplate(template)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button key={template} onClick={() => setDesignTemplate(template)} aria-pressed={designTemplate === template} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                       {template.charAt(0).toUpperCase() + template.slice(1).replace(/_/g, ' ')}{template === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
@@ -783,7 +783,7 @@ const App: React.FC = () => {
                 </label>
                 <div className="space-y-2">
                    {(['ai', 'vibrant_purple', 'ocean_blues', 'forest_greens', 'sunset_oranges'] as ColorPalette[]).map((palette) => (
-                    <button key={palette} onClick={() => setColorPalette(palette)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button key={palette} onClick={() => setColorPalette(palette)} aria-pressed={colorPalette === palette} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                        {palette.charAt(0).toUpperCase() + palette.slice(1).replace(/_/g, ' ')}{palette === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
@@ -801,6 +801,7 @@ const App: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
                 onClick={() => setBrandingOption('default')}
+                aria-pressed={brandingOption === 'default'}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
                   brandingOption === 'default'
@@ -812,6 +813,7 @@ const App: React.FC = () => {
               </button>
               <button
                 onClick={() => setBrandingOption('without')}
+                aria-pressed={brandingOption === 'without'}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
                   brandingOption === 'without'
@@ -823,6 +825,7 @@ const App: React.FC = () => {
               </button>
               <button
                 onClick={() => setBrandingOption('custom')}
+                aria-pressed={brandingOption === 'custom'}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
                   brandingOption === 'custom'
@@ -1000,6 +1003,7 @@ const App: React.FC = () => {
                 </button>
                 <button
                   onClick={handleTogglePenMode}
+                  aria-pressed={isPenModeActive}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isPenModeActive ? 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isPenModeActive ? "Disable Pen" : "Enable Pen"}
                   disabled={isGeneratingPdf || isDownloadingImage || isEditing}
@@ -1010,6 +1014,7 @@ const App: React.FC = () => {
                 </button>
                 <button
                   onClick={handleToggleEditing}
+                  aria-pressed={isEditing}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isEditing ? 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isEditing ? "Disable Editing (View Mode)" : "Enable Live Editing"}
                   disabled={isGeneratingPdf || isDownloadingImage || isPenModeActive}
@@ -1020,6 +1025,7 @@ const App: React.FC = () => {
                 </button>
                  <button
                   onClick={handleToggleFullscreen}
+                  aria-pressed={isFullscreenActive}
                   className="bg-gray-700 hover:bg-gray-800 text-white font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-gray-600 transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm"
                   title={isFullscreenActive ? "Exit Fullscreen" : "View Fullscreen"}
                   disabled={isGeneratingPdf || isDownloadingImage}

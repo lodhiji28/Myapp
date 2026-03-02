@@ -881,7 +881,7 @@ const App: React.FC = () => {
                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <DocumentTextIcon className="h-5 w-5 text-gray-400" />
                     </div>
-                    <input name="copyrightText" id="copyrightText" value={customBranding.copyrightText} onChange={handleCustomBrandingChange} className="w-full pl-10 p-2 bg-white border-gray-300 rounded-md focus:ring-violet-500 focus:border-violet-500" />
+                    <input type="text" name="copyrightText" id="copyrightText" value={customBranding.copyrightText} onChange={handleCustomBrandingChange} className="w-full pl-10 p-2 bg-white border-gray-300 rounded-md focus:ring-violet-500 focus:border-violet-500" />
                   </div>
                 </div>
               </div>
@@ -1051,7 +1051,7 @@ const App: React.FC = () => {
                 />
                  {isPenModeActive && isPenConfigVisible && (
                     <div className="absolute bottom-4 right-4 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-xl border border-gray-200 space-y-3">
-                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500" aria-label="Close pen configuration" title="Close">
                             <XMarkIcon className="w-4 h-4" />
                         </button>
                         <div className="flex items-center space-x-2">

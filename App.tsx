@@ -770,7 +770,7 @@ const App: React.FC = () => {
                 </label>
                 <div className="space-y-2">
                   {(['ai', 'professional', 'mindmap', 'flashcard', 'handwritten'] as DesignTemplate[]).map((template) => (
-                    <button key={template} onClick={() => setDesignTemplate(template)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button aria-pressed={designTemplate === template} key={template} onClick={() => setDesignTemplate(template)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                       {template.charAt(0).toUpperCase() + template.slice(1).replace(/_/g, ' ')}{template === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
@@ -783,7 +783,7 @@ const App: React.FC = () => {
                 </label>
                 <div className="space-y-2">
                    {(['ai', 'vibrant_purple', 'ocean_blues', 'forest_greens', 'sunset_oranges'] as ColorPalette[]).map((palette) => (
-                    <button key={palette} onClick={() => setColorPalette(palette)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button aria-pressed={colorPalette === palette} key={palette} onClick={() => setColorPalette(palette)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                        {palette.charAt(0).toUpperCase() + palette.slice(1).replace(/_/g, ' ')}{palette === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
@@ -800,6 +800,7 @@ const App: React.FC = () => {
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
+                aria-pressed={brandingOption === 'default'}
                 onClick={() => setBrandingOption('default')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
@@ -811,6 +812,7 @@ const App: React.FC = () => {
                 Default Branding
               </button>
               <button
+                aria-pressed={brandingOption === 'without'}
                 onClick={() => setBrandingOption('without')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
@@ -822,6 +824,7 @@ const App: React.FC = () => {
                 No Branding
               </button>
               <button
+                aria-pressed={brandingOption === 'custom'}
                 onClick={() => setBrandingOption('custom')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
                 className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
@@ -999,6 +1002,7 @@ const App: React.FC = () => {
                   )}
                 </button>
                 <button
+                  aria-pressed={isPenModeActive}
                   onClick={handleTogglePenMode}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isPenModeActive ? 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isPenModeActive ? "Disable Pen" : "Enable Pen"}
@@ -1009,6 +1013,7 @@ const App: React.FC = () => {
                    <span className="hidden sm:inline">{isPenModeActive ? "Pen On" : "Pen"}</span>
                 </button>
                 <button
+                  aria-pressed={isEditing}
                   onClick={handleToggleEditing}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isEditing ? 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isEditing ? "Disable Editing (View Mode)" : "Enable Live Editing"}
@@ -1019,6 +1024,7 @@ const App: React.FC = () => {
                   <span className="hidden sm:inline">{isEditing ? "Editing" : "Edit"}</span>
                 </button>
                  <button
+                  aria-pressed={isFullscreenActive}
                   onClick={handleToggleFullscreen}
                   className="bg-gray-700 hover:bg-gray-800 text-white font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-gray-600 transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm"
                   title={isFullscreenActive ? "Exit Fullscreen" : "View Fullscreen"}
@@ -1051,7 +1057,7 @@ const App: React.FC = () => {
                 />
                  {isPenModeActive && isPenConfigVisible && (
                     <div className="absolute bottom-4 right-4 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-xl border border-gray-200 space-y-3">
-                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                        <button aria-label="Close pen configuration" onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
                             <XMarkIcon className="w-4 h-4" />
                         </button>
                         <div className="flex items-center space-x-2">

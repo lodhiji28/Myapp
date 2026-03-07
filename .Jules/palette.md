@@ -1,0 +1,3 @@
+## 2024-05-28 - Missing ARIA Roles and Focus States in Custom Radio Groups
+**Learning:** This app heavily uses `div` and `button` elements to create custom radio groups (e.g., Design Template, Color Palette, Branding Options). These lack proper `role="radiogroup"`, `role="radio"`, `aria-checked`, `aria-labelledby`, and clear keyboard focus states (`focus-visible`), making them inaccessible to screen readers and difficult for keyboard users.
+**Action:** When building or encountering custom radio buttons, always ensure proper ARIA attributes are used and apply `focus-visible:ring-2` to support keyboard navigation explicitly.

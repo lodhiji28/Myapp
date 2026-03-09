@@ -1,0 +1,3 @@
+## 2024-05-24 - Custom Radio Group Accessibility
+**Learning:** When building custom radio groups using `<button>` elements styled with Tailwind (common in this app's "Palette", "Design Template" and "Branding" sections), using generic `<label>` tags is semantically incorrect without an associated input. Screen readers fail to announce the group or the selected state.
+**Action:** Always replace the `<label>` with a `<div id="...">` and wrap the buttons in a container with `role="radiogroup"` and `aria-labelledby="..."`. Individual buttons must have `role="radio"`, dynamic `aria-checked`, and clear `focus-visible` styles for keyboard navigation.

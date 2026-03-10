@@ -1,0 +1,3 @@
+## 2025-03-09 - Accessible Custom Radio Groups
+**Learning:** Custom UI components built with native HTML and Tailwind (like the radio groups in App.tsx) are completely opaque to screen readers without ARIA attributes. Replacing generic `<label>` wrappers with a `<div>` and `id`, using `role="radiogroup"` with `aria-labelledby`, and adding `role="radio"` and `aria-checked` to the custom buttons makes the interactive state explicit to assistive technologies.
+**Action:** Always ensure custom selection components (like design templates or color palettes) explicitly declare their role and checked state using ARIA attributes when they aren't using native `<input type="radio">` elements.

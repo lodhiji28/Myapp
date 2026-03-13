@@ -1000,6 +1000,7 @@ const App: React.FC = () => {
                 </button>
                 <button
                   onClick={handleTogglePenMode}
+                  aria-pressed={isPenModeActive}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isPenModeActive ? 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isPenModeActive ? "Disable Pen" : "Enable Pen"}
                   disabled={isGeneratingPdf || isDownloadingImage || isEditing}
@@ -1010,6 +1011,7 @@ const App: React.FC = () => {
                 </button>
                 <button
                   onClick={handleToggleEditing}
+                  aria-pressed={isEditing}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isEditing ? 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
                   title={isEditing ? "Disable Editing (View Mode)" : "Enable Live Editing"}
                   disabled={isGeneratingPdf || isDownloadingImage || isPenModeActive}

@@ -1,0 +1,3 @@
+## 2026-03-16 - Custom UI Groups Accessibility
+**Learning:** Custom UI groups that behave like radio button groups (e.g., Design Template, Color Palette, and Branding Options) need explicit ARIA roles (`radiogroup`, `radio`) and `aria-checked` attributes to function correctly for screen readers. They also need `focus-visible` classes to provide clear visual feedback to keyboard users.
+**Action:** When building custom option groups that act as mutually exclusive choices, always apply `role="radiogroup"` to the container and `role="radio"` along with `aria-checked` state bindings to the individual buttons. Also, always ensure interactive custom elements have clear focus styles using Tailwind's `focus-visible` utility.

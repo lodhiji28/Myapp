@@ -1,0 +1,105 @@
+
+> ai--notes-generator@0.0.0 dev
+> vite
+
+
+  VITE v6.4.1  ready in 318 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+12:27:49 PM [vite] (client) Pre-transform error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+12:27:49 PM [vite] (client) ✨ new dependencies optimized: react/jsx-dev-runtime
+12:27:49 PM [vite] (client) ✨ optimized dependencies changed. reloading
+12:27:50 PM [vite] Internal server error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+      at TransformPluginContext._formatLog (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42528:41)
+      at TransformPluginContext.error (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42525:16)
+      at normalizeUrl (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40504:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40623:37
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40550:7)
+      at async EnvironmentPluginContainer.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42323:18)
+      at async loadAndTransform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:35739:27)
+      at async viteTransformMiddleware (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:37254:24)
+12:28:31 PM [vite] (client) Pre-transform error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+12:28:32 PM [vite] Internal server error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+      at TransformPluginContext._formatLog (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42528:41)
+      at TransformPluginContext.error (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42525:16)
+      at normalizeUrl (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40504:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40623:37
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40550:7)
+      at async EnvironmentPluginContainer.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42323:18)
+      at async loadAndTransform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:35739:27)
+      at async viteTransformMiddleware (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:37254:24)
+12:29:14 PM [vite] Internal server error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+      at TransformPluginContext._formatLog (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42528:41)
+      at TransformPluginContext.error (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42525:16)
+      at normalizeUrl (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40504:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40623:37
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40550:7)
+      at async EnvironmentPluginContainer.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42323:18)
+      at async loadAndTransform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:35739:27)
+      at async viteTransformMiddleware (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:37254:24)
+12:29:33 PM [vite] Internal server error: Failed to resolve import "./services/geminiService" from "App.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/App.tsx:3:52
+  1  |  import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { useState, useCallback, useRef, useEffect } from "react";
+  3  |  import { generateInfographic } from "./services/geminiService";
+     |                                       ^
+  4  |  import { LoadingSpinner } from "./components/LoadingSpinner";
+  5  |  import { SparklesIcon, DocumentTextIcon, LightBulbIcon, ExclamationTriangleIcon, DownloadIcon, FullscreenIcon, ExitFullscreenIcon, PdfIcon, AdjustmentsHorizontalIcon, ClipboardIcon, ClipboardCheckIcon, TagIcon, UserCircleIcon, LinkIcon, GoogleDocsIcon, LayoutIcon, PaletteIcon, ImageIcon, PencilSquareIcon, PencilIcon, XMarkIcon } from "./components/IconComponents";
+      at TransformPluginContext._formatLog (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42528:41)
+      at TransformPluginContext.error (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42525:16)
+      at normalizeUrl (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40504:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40623:37
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:40550:7)
+      at async EnvironmentPluginContainer.transform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42323:18)
+      at async loadAndTransform (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:35739:27)
+      at async viteTransformMiddleware (file:///app/node_modules/.pnpm/vite@6.4.1_@types+node@22.19.15/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:37254:24)

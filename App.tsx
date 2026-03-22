@@ -1051,7 +1051,7 @@ const App: React.FC = () => {
                 />
                  {isPenModeActive && isPenConfigVisible && (
                     <div className="absolute bottom-4 right-4 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-xl border border-gray-200 space-y-3">
-                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                        <button aria-label="Close pen configuration" onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
                             <XMarkIcon className="w-4 h-4" />
                         </button>
                         <div className="flex items-center space-x-2">

@@ -764,13 +764,20 @@ const App: React.FC = () => {
              <h3 className="text-lg font-semibold text-violet-600 mb-3">Design & Layout</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
+                <label id="design-template-label" className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
                   <LayoutIcon className="h-5 w-5 mr-1.5"/>
                   Design Template
                 </label>
-                <div className="space-y-2">
+                <div className="space-y-2" role="radiogroup" aria-labelledby="design-template-label">
                   {(['ai', 'professional', 'mindmap', 'flashcard', 'handwritten'] as DesignTemplate[]).map((template) => (
-                    <button key={template} onClick={() => setDesignTemplate(template)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button
+                      key={template}
+                      onClick={() => setDesignTemplate(template)}
+                      disabled={isLoading || isGeneratingPdf || isDownloadingImage}
+                      role="radio"
+                      aria-checked={designTemplate === template}
+                      className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}
+                    >
                       {template.charAt(0).toUpperCase() + template.slice(1).replace(/_/g, ' ')}{template === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}

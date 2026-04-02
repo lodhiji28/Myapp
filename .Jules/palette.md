@@ -1,0 +1,3 @@
+## 2026-04-02 - Accessibility for Custom Radio Button Groups
+**Learning:** Custom button groups used as selection lists (e.g., Design Templates) are not accessible by default. Screen readers do not recognize them as related radio options, and keyboard focus states are often missing, causing navigation issues.
+**Action:** Always add `role="radiogroup"` to the wrapper, `role="radio"` and `aria-checked` to the buttons, and ensure proper keyboard focus rings using Tailwind's `focus-visible` utility when using buttons in place of native `<input type="radio">`. This pattern ensures semantic correctness and usability.

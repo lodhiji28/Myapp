@@ -1001,9 +1001,10 @@ const App: React.FC = () => {
                 <button
                   onClick={handleTogglePenMode}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isPenModeActive ? 'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
-                  title={isPenModeActive ? "Disable Pen" : "Enable Pen"}
+                  title="Toggle Pen Mode"
                   disabled={isGeneratingPdf || isDownloadingImage || isEditing}
-                  aria-label={isPenModeActive ? "Disable Pen" : "Enable Pen"}
+                  aria-label="Toggle Pen Mode"
+                  aria-pressed={isPenModeActive}
                 >
                    <PencilIcon className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-1.5" />
                    <span className="hidden sm:inline">{isPenModeActive ? "Pen On" : "Pen"}</span>
@@ -1011,9 +1012,10 @@ const App: React.FC = () => {
                 <button
                   onClick={handleToggleEditing}
                   className={`font-semibold px-2 py-1 md:px-3 md:py-1.5 rounded-md shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white transition-all duration-150 ease-in-out flex items-center text-xs sm:text-sm ${isEditing ? 'bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500' : 'bg-gray-700 hover:bg-gray-800 text-white focus:ring-gray-600'}`}
-                  title={isEditing ? "Disable Editing (View Mode)" : "Enable Live Editing"}
+                  title="Toggle Live Editing"
                   disabled={isGeneratingPdf || isDownloadingImage || isPenModeActive}
-                  aria-label={isEditing ? "Disable Live Editing" : "Enable Live Editing"}
+                  aria-label="Toggle Live Editing"
+                  aria-pressed={isEditing}
                 >
                   <PencilSquareIcon className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-1.5" />
                   <span className="hidden sm:inline">{isEditing ? "Editing" : "Edit"}</span>
@@ -1051,7 +1053,7 @@ const App: React.FC = () => {
                 />
                  {isPenModeActive && isPenConfigVisible && (
                     <div className="absolute bottom-4 right-4 z-20 bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-xl border border-gray-200 space-y-3">
-                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                        <button onClick={() => setIsPenConfigVisible(false)} className="absolute -top-2 -right-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-gray-500" aria-label="Close pen configuration">
                             <XMarkIcon className="w-4 h-4" />
                         </button>
                         <div className="flex items-center space-x-2">

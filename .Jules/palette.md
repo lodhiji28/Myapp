@@ -1,0 +1,3 @@
+## 2025-03-01 - Missing `aria-pressed` on custom toggle buttons
+**Learning:** Found an accessibility issue pattern specific to this app's components: custom toggle buttons (like Pen and Edit mode toggles) were changing their `aria-label` dynamically (e.g., "Enable Pen" -> "Disable Pen") instead of maintaining a static label and using the semantic `aria-pressed` state. This makes it harder for screen reader users to identify the button's core function consistently.
+**Action:** Always use a static `aria-label` (e.g., "Toggle Pen Mode") and rely on `aria-pressed={boolean}` to convey the current state of toggle buttons built with native `<button>` elements.

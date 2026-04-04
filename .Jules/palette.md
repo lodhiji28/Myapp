@@ -1,0 +1,3 @@
+## 2026-04-04 - Custom UI Components Need Manual ARIA
+**Learning:** This app frequently uses `<button>` elements styled as custom radio groups (e.g., for Design Template, Color Palette, and Branding Options) but omits semantic grouping (`role="radiogroup"`, `aria-label`) and state communication (`role="radio"`, `aria-checked`). Screen readers treat these as disconnected buttons rather than related choices.
+**Action:** Always check custom selection controls (styled with Tailwind `bg-violet-600` vs `bg-white`) to ensure proper `role` and `aria-checked` attributes are manually applied to mimic native radio inputs.

@@ -1,0 +1,3 @@
+## 2025-03-04 - Screen Reader Support for Custom Tailwind Radio Buttons
+**Learning:** When building custom radio button groups using basic HTML `<button>` elements and `<div>` wrappers instead of native `<input type="radio">` tags (common when highly customizing UI with Tailwind), screen readers cannot infer the relationship and selection state. They will just announce them as unassociated buttons.
+**Action:** Always add `role="radiogroup"` to the parent `<div>` along with an `aria-labelledby` pointing to the section label. For each individual custom button within the group, add `role="radio"` and dynamically bind `aria-checked={currentState === buttonValue}` to ensure proper accessibility semantics.

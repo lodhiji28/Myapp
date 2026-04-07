@@ -1,0 +1,3 @@
+## 2023-10-27 - [Accessible Custom Radio Groups]
+**Learning:** Building custom radio button groups (e.g., using <button> tags styled as radios for selections like "Design Template", "Color Palette", etc.) requires explicit ARIA roles (role="radiogroup" and role="radio"), aria-checked states, appropriate labelling using aria-labelledby with generic container divs (since <label> shouldn't wrap non-native form elements like a group of custom buttons), and clear focus-visible states so keyboard users can navigate.
+**Action:** Always add role="radiogroup" to the container, role="radio" + aria-checked to the options, use <div id="..."> with aria-labelledby instead of <label> for the group title, and ensure focus-visible classes are applied.

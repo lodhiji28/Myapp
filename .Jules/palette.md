@@ -1,0 +1,3 @@
+## 2024-04-08 - Accessible Custom Radio Groups
+**Learning:** This application heavily relies on Tailwind CSS and native `div`/`button` elements to create custom radio button groups (e.g., Design Template, Color Palette, Branding Options). Without explicit ARIA roles (`radiogroup`, `radio`), `aria-checked` states, and proper keyboard focus management, these custom implementations are inaccessible to screen readers and keyboard users.
+**Action:** Always ensure custom button groups acting as radio selectors are wrapped in a container with `role="radiogroup"` and `aria-labelledby`, and that individual buttons have `role="radio"`, `aria-checked`, and visible focus states (e.g., `focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1`).

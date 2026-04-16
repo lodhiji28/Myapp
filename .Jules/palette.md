@@ -1,0 +1,3 @@
+## 2026-04-16 - [Custom Radio Group Accessibility]
+**Learning:** The application frequently implements custom interactive components (like radio groups) using native `<button>` elements styled with Tailwind. A simple `<label>` wrapping multiple interactive elements is invalid HTML and fails to associate with the buttons. Replacing the `<label>` with a `div` and adding `role="radiogroup"` combined with `role="radio"` and `aria-checked` on the buttons is a recurring requirement to maintain accessibility when not using semantic form inputs.
+**Action:** When inspecting form controls, verify if they are natively semantic or custom built. For custom controls, consistently apply the correct composite ARIA roles and manage state via ARIA attributes.

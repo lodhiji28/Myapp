@@ -1,0 +1,3 @@
+## 2024-05-15 - [Accessible Custom Radio Groups]
+**Learning:** This app frequently uses `<div>` and `<button>` elements to create custom radio groups (like for Design Templates or Color Palettes). Previously, `<label>` elements were incorrectly wrapping text but lacking an associated input, making them inaccessible to screen readers.
+**Action:** Replaced invalid `<label>` elements with `<div id="...">`, added `role="radiogroup"` with `aria-labelledby="..."` to the containers, and added `role="radio"`, `aria-checked`, and `focus-visible` styles to the individual buttons to ensure full semantic structure and keyboard accessibility.

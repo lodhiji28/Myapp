@@ -764,26 +764,56 @@ const App: React.FC = () => {
              <h3 className="text-lg font-semibold text-violet-600 mb-3">Design & Layout</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
+                <div id="design-template-label" className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
                   <LayoutIcon className="h-5 w-5 mr-1.5"/>
                   Design Template
-                </label>
-                <div className="space-y-2">
+                </div>
+                <div className="space-y-2" role="radiogroup" aria-labelledby="design-template-label">
                   {(['ai', 'professional', 'mindmap', 'flashcard', 'handwritten'] as DesignTemplate[]).map((template) => (
-                    <button key={template} onClick={() => setDesignTemplate(template)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button key={template} role="radio" aria-checked={designTemplate === template} tabIndex={designTemplate === template ? 0 : -1} onClick={() => setDesignTemplate(template)} onKeyDown={(e) => {
+                      const templates = ['ai', 'professional', 'mindmap', 'flashcard', 'handwritten'];
+                      const currentIndex = templates.indexOf(template);
+                      let nextIndex = currentIndex;
+                      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % templates.length;
+                      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + templates.length) % templates.length;
+                      if (nextIndex !== currentIndex) {
+                        e.preventDefault();
+                        setDesignTemplate(templates[nextIndex] as DesignTemplate);
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                           const nextButton = parent.children[nextIndex] as HTMLElement;
+                           if (nextButton) nextButton.focus();
+                        }
+                      }
+                    }} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${designTemplate === template ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                       {template.charAt(0).toUpperCase() + template.slice(1).replace(/_/g, ' ')}{template === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
+                <div id="color-palette-label" className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
                   <PaletteIcon className="h-5 w-5 mr-1.5"/>
                   Color Palette
-                </label>
-                <div className="space-y-2">
+                </div>
+                <div className="space-y-2" role="radiogroup" aria-labelledby="color-palette-label">
                    {(['ai', 'vibrant_purple', 'ocean_blues', 'forest_greens', 'sunset_oranges'] as ColorPalette[]).map((palette) => (
-                    <button key={palette} onClick={() => setColorPalette(palette)} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
+                    <button key={palette} role="radio" aria-checked={colorPalette === palette} tabIndex={colorPalette === palette ? 0 : -1} onClick={() => setColorPalette(palette)} onKeyDown={(e) => {
+                      const palettes = ['ai', 'vibrant_purple', 'ocean_blues', 'forest_greens', 'sunset_oranges'];
+                      const currentIndex = palettes.indexOf(palette);
+                      let nextIndex = currentIndex;
+                      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % palettes.length;
+                      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + palettes.length) % palettes.length;
+                      if (nextIndex !== currentIndex) {
+                        e.preventDefault();
+                        setColorPalette(palettes[nextIndex] as ColorPalette);
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                           const nextButton = parent.children[nextIndex] as HTMLElement;
+                           if (nextButton) nextButton.focus();
+                        }
+                      }
+                    }} disabled={isLoading || isGeneratingPdf || isDownloadingImage} className={`w-full text-left p-2.5 rounded-md border-2 transition-all duration-200 font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${colorPalette === palette ? 'bg-violet-600 border-violet-600 text-white shadow' : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'}`}>
                        {palette.charAt(0).toUpperCase() + palette.slice(1).replace(/_/g, ' ')}{palette === 'ai' ? "'s Choice" : ''}
                     </button>
                   ))}
@@ -794,15 +824,34 @@ const App: React.FC = () => {
 
 
           <div className="mt-6">
-            <label className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
+            <div id="branding-options-label" className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
               <TagIcon className="h-5 w-5 mr-1.5 text-violet-600"/>
               Branding Options
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-labelledby="branding-options-label">
               <button
+                role="radio"
+                aria-checked={brandingOption === 'default'}
+                tabIndex={brandingOption === 'default' ? 0 : -1}
                 onClick={() => setBrandingOption('default')}
+                onKeyDown={(e) => {
+                    const options = ['default', 'without', 'custom'];
+                    let nextIndex = 0;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = 1;
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = 2;
+                    if (e.key.startsWith('Arrow')) {
+                        e.preventDefault();
+                        const nextVal = options[nextIndex];
+                        setBrandingOption(nextVal as BrandingOption);
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                           const nextButton = parent.children[nextIndex] as HTMLElement;
+                           if (nextButton) nextButton.focus();
+                        }
+                    }
+                }}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'default'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'
@@ -811,9 +860,28 @@ const App: React.FC = () => {
                 Default Branding
               </button>
               <button
+                role="radio"
+                aria-checked={brandingOption === 'without'}
+                tabIndex={brandingOption === 'without' ? 0 : -1}
                 onClick={() => setBrandingOption('without')}
+                onKeyDown={(e) => {
+                    const options = ['default', 'without', 'custom'];
+                    let nextIndex = 1;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = 2;
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = 0;
+                    if (e.key.startsWith('Arrow')) {
+                        e.preventDefault();
+                        const nextVal = options[nextIndex];
+                        setBrandingOption(nextVal as BrandingOption);
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                           const nextButton = parent.children[nextIndex] as HTMLElement;
+                           if (nextButton) nextButton.focus();
+                        }
+                    }
+                }}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'without'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'
@@ -822,9 +890,28 @@ const App: React.FC = () => {
                 No Branding
               </button>
               <button
+                role="radio"
+                aria-checked={brandingOption === 'custom'}
+                tabIndex={brandingOption === 'custom' ? 0 : -1}
                 onClick={() => setBrandingOption('custom')}
+                onKeyDown={(e) => {
+                    const options = ['default', 'without', 'custom'];
+                    let nextIndex = 2;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = 0;
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = 1;
+                    if (e.key.startsWith('Arrow')) {
+                        e.preventDefault();
+                        const nextVal = options[nextIndex];
+                        setBrandingOption(nextVal as BrandingOption);
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                           const nextButton = parent.children[nextIndex] as HTMLElement;
+                           if (nextButton) nextButton.focus();
+                        }
+                    }
+                }}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'custom'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'

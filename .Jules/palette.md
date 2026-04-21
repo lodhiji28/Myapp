@@ -1,0 +1,3 @@
+## 2025-03-04 - Semantic Roles for Custom Radio Groups
+**Learning:** Building custom UI components like radio groups using native HTML elements (e.g., div and button) combined with Tailwind CSS for styling requires manual addition of semantic roles to ensure screen reader accessibility. Omitting attributes like `role="radiogroup"`, `role="radio"`, `aria-labelledby`, and `aria-checked` makes the components inaccessible.
+**Action:** When creating custom radio buttons or similar grouped interactive elements, always use standard ARIA roles, link group labels with `aria-labelledby`, explicitly set states with `aria-checked`, and ensure keyboard visibility with `focus-visible` utility classes.

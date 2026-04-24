@@ -794,15 +794,17 @@ const App: React.FC = () => {
 
 
           <div className="mt-6">
-            <label className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
+            <div id="branding-options-label" className="block text-sm font-medium text-violet-600 mb-2 ml-1 flex items-center">
               <TagIcon className="h-5 w-5 mr-1.5 text-violet-600"/>
               Branding Options
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            </div>
+            <div role="radiogroup" aria-labelledby="branding-options-label" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
+                role="radio"
+                aria-checked={brandingOption === 'default'}
                 onClick={() => setBrandingOption('default')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'default'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'
@@ -811,9 +813,11 @@ const App: React.FC = () => {
                 Default Branding
               </button>
               <button
+                role="radio"
+                aria-checked={brandingOption === 'without'}
                 onClick={() => setBrandingOption('without')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'without'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'
@@ -822,9 +826,11 @@ const App: React.FC = () => {
                 No Branding
               </button>
               <button
+                role="radio"
+                aria-checked={brandingOption === 'custom'}
                 onClick={() => setBrandingOption('custom')}
                 disabled={isLoading || isGeneratingPdf || isDownloadingImage}
-                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium ${
+                className={`p-3 w-full rounded-lg border-2 transition-all duration-200 text-center font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1 ${
                   brandingOption === 'custom'
                     ? 'bg-violet-600 border-violet-600 text-white shadow-md'
                     : 'bg-white border-gray-300 hover:bg-gray-100 text-gray-700'

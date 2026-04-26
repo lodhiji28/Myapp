@@ -1,0 +1,3 @@
+## 2025-05-18 - App.tsx Custom Button Groups ARIA Accessibility
+**Learning:** Found custom toggle button groups ("Design Template", "Color Palette", "Branding Options") built with raw `div` and `button` elements that were missing a proper structure for screen readers. The titles were using orphaned `<label>` tags which are semantically incorrect since these aren't traditional form inputs.
+**Action:** Replaced the orphaned `<label>` tags with a styled `<div id="...">`, wrapped the buttons in a `role="group"` with `aria-labelledby`, and added `aria-pressed={state === value}` to the buttons to accurately convey their selected state to screen readers.

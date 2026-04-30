@@ -1,0 +1,3 @@
+## 2026-04-30 - Fix Custom Button Group Semantics
+**Learning:** React patterns often use orphaned `<label>` tags with custom UI elements (like standard `<button>`s styled as choices) which screen readers cannot correctly associate or parse as a group.
+**Action:** Always replace orphaned labels describing a set of buttons with `<div id="...">`. Add `role="group"` and `aria-labelledby="..."` to the container wrapping the buttons, and use `aria-pressed={state === option}` on the individual buttons to provide proper semantics without relying on strict `role="radio"` keyboard behavior which requires explicit arrow key event management.

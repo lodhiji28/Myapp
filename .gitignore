@@ -1,0 +1,13 @@
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+.vite/
+
+# Secrets
+.env
+.env.local
+.env.*

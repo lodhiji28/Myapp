@@ -1,0 +1,3 @@
+## 2026-05-13 - Accessible Custom Button Groups
+**Learning:** In React applications utilizing Tailwind, custom button groups (like the Design Template or Color Palette pickers) often incorrectly use orphaned `<label>` elements as headings and lack screen-reader context.
+**Action:** Replace invalid `<label>` elements with `<div id="...">`, add `role="group"` and `aria-labelledby="..."` to the container wrapping the buttons, and ensure individual buttons have the `aria-pressed` attribute to clearly denote their active state to assistive technologies without requiring complex keyboard logic changes.

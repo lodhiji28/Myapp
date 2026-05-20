@@ -1,0 +1,3 @@
+## 2026-05-20 - Accessible Custom Button Groups
+**Learning:** Using an orphaned `<label>` adjacent to a collection of `<button>` elements creates an inaccessible grouping that screen readers cannot properly associate or navigate. If the buttons do not support arrow-key navigation, using `role="radiogroup"` and `role="radio"` is incorrect and violates WAI-ARIA guidelines.
+**Action:** Replaced the orphaned `<label>` elements with `<div id="...">`. Wrapped the button collections in a `<div role="group" aria-labelledby="...">` to establish a semantic relationship. Added `aria-pressed={condition}` to each standard `<button>` to communicate the selection state to assistive technologies, and ensured focus states are clearly visible with `focus-visible` utility classes.

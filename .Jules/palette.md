@@ -1,0 +1,3 @@
+## 2025-03-05 - Custom Button Groups and Orphaned Labels
+**Learning:** When creating custom button groups (like those for selecting templates, palettes, or branding options) using native HTML elements, `role="radiogroup"` and `role="radio"` are not always the best fit, especially if the buttons lack arrow-key navigation support. Using an orphaned `<label>` for these groups is invalid HTML and bad for screen readers.
+**Action:** Use a `<div>` with an `id` to label the group instead of `<label>`. Apply `role="group"` to the container, link it to the pseudo-label using `aria-labelledby`, and use `aria-pressed="true/false"` on the individual standard `<button>` elements to indicate their selection state in compliance with WAI-ARIA guidelines.

@@ -1,0 +1,3 @@
+## 2024-05-23 - Accessibility Pattern: Custom Button Groups
+**Learning:** Found a recurring accessibility issue where `<label>` elements were incorrectly used to describe custom button groups. The labels were orphaned since they had no associated form control (`htmlFor` targeting an `id`). Custom button groups built with generic `<div>`s need explicit roles and associations to be screen-reader friendly.
+**Action:** When building custom button groups in this app without arrow-key navigation support, replace orphaned `<label>`s with `<div id="...">`. Add `role="group"` and `aria-labelledby="..."` to the button container, and use `aria-pressed={state === option}` on the standard `<button>` elements to comply with WAI-ARIA guidelines.

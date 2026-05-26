@@ -1,0 +1,3 @@
+## 2026-05-26 - Accessible Custom Button Groups
+**Learning:** Custom UI button groups built with generic `div`s and `button`s lack the semantic structure screen readers need to understand group relationships and selection states when arrow-key navigation is not implemented. Using `role="radiogroup"` without implementing full keyboard arrow navigation violates accessibility guidelines.
+**Action:** Use `<div role="group" aria-labelledby="...">` for the container and `aria-pressed="true|false"` on standard `<button>`s instead of orphaned labels and raw buttons when creating custom selection groups without complex arrow-key focus management.

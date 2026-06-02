@@ -1,0 +1,4 @@
+
+## 2024-06-02 - Accessible Custom Button Groups
+**Learning:** For custom button groups functioning like a set of mutually exclusive options (but without native arrow-key navigation support), using `role="radiogroup"` causes accessibility tools to expect keyboard arrow navigation which we haven't implemented. Instead, using `role="group"` on the container and `aria-pressed="true/false"` on standard `<button>` elements creates a semantically correct and accessible toggle group without false keyboard interaction expectations.
+**Action:** When converting visually-grouped buttons into semantic groups, use `role="group"` with `aria-labelledby` on the container, and `aria-pressed` on the individual buttons, avoiding radio roles unless full keyboard navigation is also implemented. Use a `div` with an `id` instead of an orphaned `<label>` to provide the accessible name to the group.

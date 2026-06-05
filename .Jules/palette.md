@@ -1,0 +1,3 @@
+## 2025-06-05 - [Fix Custom Button Group Semantics]
+**Learning:** Custom button groups that don't support arrow-key navigation shouldn't use `role="radiogroup"` because it sets false expectations for screen reader users. Instead, they should use `role="group"` on the container and `aria-pressed` on standard buttons to accurately convey their purpose and selected state. Additionally, orphaned `<label>` elements without associated inputs cause confusion and should be replaced with `<div id="...">` to act as accessible titles using `aria-labelledby`.
+**Action:** Always check custom button group implementations. Ensure they use `role="group"` and `aria-pressed` when arrow-key navigation is absent, and replace orphaned labels with proper container linking.

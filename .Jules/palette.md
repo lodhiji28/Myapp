@@ -1,0 +1,3 @@
+## 2024-05-24 - Custom Button Group Accessibility Pattern
+**Learning:** Custom UI button groups built with native HTML and Tailwind frequently miss `role="group"` and `aria-pressed`, leading to WAI-ARIA non-compliance. Additionally, section headers for these groups are often incorrectly marked up as orphaned `<label>` elements without an `htmlFor` attribute.
+**Action:** Always replace orphaned `<label>` elements with `<div id="...">` elements. Add `role="group"` and `aria-labelledby="..."` to the container holding the buttons, and ensure each button uses `aria-pressed={state === value}` to properly indicate its selection state.

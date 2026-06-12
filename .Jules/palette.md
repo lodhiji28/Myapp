@@ -1,0 +1,3 @@
+## 2025-03-09 - [Accessibility for Custom Button Groups]
+**Learning:** Custom selection button groups built with generic `div`s and `button`s require specific semantics. Using orphaned `<label>` tags is insufficient for grouping. The pattern `role="group"`, `aria-labelledby` on the container paired with an id on a descriptive text node, and `aria-pressed` on individual toggles gives screen readers the exact state and context they need.
+**Action:** Always verify that components mimicking native structures (like radiogroups or checkboxes) use proper ARIA roles and labels (`role="group"`, `aria-labelledby`, `aria-pressed`) instead of standalone unassociated labels.

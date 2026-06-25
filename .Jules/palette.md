@@ -1,0 +1,5 @@
+## 2024-05-18 - Accessibility for Custom Button Groups
+
+**Learning:** When creating custom button groups (like standard HTML `<button>`s inside a container div) that do NOT have left/right arrow key navigation built-in, WAI-ARIA guidelines indicate it is incorrect to use `role="radiogroup"` and `role="radio"`. Doing so falsely advertises arrow-key support to screen readers. Instead, these should simply be normal buttons inside a `role="group"` container. The active state should be communicated using `aria-pressed="true"` on the selected button. Furthermore, orphaned `<label>` tags should not be used to label these `div` containers; instead, use a regular element with an `id` (e.g., `<div id="group-label">`) and point to it from the container using `aria-labelledby`.
+
+**Action:** Before applying ARIA roles, consider keyboard interaction. If arrow-key navigation is absent, default to `role="group"` and `aria-pressed` for button selections. Ensure custom groups are labelled using `aria-labelledby` referencing an ID rather than a `<label>` element.

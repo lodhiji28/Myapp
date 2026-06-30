@@ -1,0 +1,3 @@
+## 2025-05-18 - Accessible Custom Button Groups
+**Learning:** When building custom button groups in this repository using native HTML/Tailwind without arrow-key navigation support, using `role="radiogroup"` and `role="radio"` violates WAI-ARIA guidelines and creates a poor screen reader experience.
+**Action:** Use `role="group"` on the container, replace orphaned `<label>` elements with `<div id="...">` + `aria-labelledby`, and use `aria-pressed` on standard `<button>` elements to communicate the selected state accurately.

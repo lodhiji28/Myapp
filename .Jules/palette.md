@@ -1,0 +1,3 @@
+## 2025-03-01 - Custom Button Group Semantics
+**Learning:** When building custom button groups in React/Tailwind (e.g., for toggles or option selection) without implementing full arrow-key navigation logic, using `role="radiogroup"` and `role="radio"` is incorrect and violates WAI-ARIA guidelines, as radios imply specific keyboard interaction patterns.
+**Action:** Use a container with `role="group"` and `aria-labelledby`, and apply `aria-pressed={true/false}` to standard `<button>` elements within it. Also, replace orphaned `<label>` elements with `<div id="...">` to correctly link the label to the group via `aria-labelledby`.
